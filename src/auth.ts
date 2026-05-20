@@ -43,7 +43,9 @@ export function createToken(userId: string, username: string): string {
   return `cr.${encoded}`;
 }
 
-export function parseToken(token: string): { userId: string; username: string } | null {
+export function parseToken(
+  token: string,
+): { userId: string; username: string } | null {
   if (!token.startsWith("cr.")) return null;
   try {
     const raw = Buffer.from(token.slice(3), "base64").toString("utf8");
@@ -55,7 +57,11 @@ export function parseToken(token: string): { userId: string; username: string } 
   }
 }
 
-export function registerUser(username: string, password: string, role: User["role"] = "user"): User {
+export function registerUser(
+  username: string,
+  password: string,
+  role: User["role"] = "user",
+): User {
   const existing = [...users.values()].find((u) => u.username === username);
   if (existing) throw new Error("Username already taken");
 
@@ -70,7 +76,10 @@ export function registerUser(username: string, password: string, role: User["rol
   return user;
 }
 
-export function loginUser(username: string, password: string): { user: User; token: string } {
+export function loginUser(
+  username: string,
+  password: string,
+): { user: User; token: string } {
   const user = [...users.values()].find((u) => u.username === username);
   if (!user || !verifyPassword(user, password)) {
     throw new Error("Invalid credentials");
@@ -132,3 +141,5 @@ export function promoteUser(username: string): User | null {
   users.set(user.id, user);
   return user;
 }
+
+console.log("changes");
