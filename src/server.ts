@@ -12,13 +12,17 @@ const server = Bun.serve({
         headers: {
           "access-control-allow-origin": "*",
           "access-control-allow-methods": "GET, POST, OPTIONS",
-          "access-control-allow-headers": "content-type, authorization, x-api-key",
+          "access-control-allow-headers":
+            "content-type, authorization, x-api-key",
         },
       });
     }
 
     if (req.method !== "GET" && req.method !== "POST") {
-      return jsonResponse({ status: 405, body: { error: "Only GET and POST are supported" } });
+      return jsonResponse({
+        status: 405,
+        body: { error: "Only GET and POST are supported" },
+      });
     }
 
     const url = new URL(req.url);
@@ -46,7 +50,10 @@ const server = Bun.serve({
 
     const apiReq = await buildRequest(req);
     if (!apiReq) {
-      return jsonResponse({ status: 500, body: { error: "Failed to parse request" } });
+      return jsonResponse({
+        status: 500,
+        body: { error: "Failed to parse request" },
+      });
     }
 
     const response = dispatch(matched.name, apiReq);
@@ -56,3 +63,4 @@ const server = Bun.serve({
 
 console.log(`Review API listening on http://localhost:${server.port}`);
 console.log("Default admin: admin / admin123");
+console.log("joe");
