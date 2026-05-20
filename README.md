@@ -74,3 +74,8 @@ curl -X POST 'http://localhost:3847/api/v1/kv?key=items' \
 This repository is intentionally small, which makes it useful for testing stacked
 pull request tools such as Graphite. Keep each branch focused on one reviewable
 change, then stack follow-up branches on top when the next change depends on it.
+
+Example stack:
+
+1. Add or clarify a small API behavior.
+2. Add the matching test, documentation, or follow-up cleanup on a child branch.
